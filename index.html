@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>For My Pumpkin, Cupcake, Big headed girl❤️😍</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff0f5;
+    color: #333;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  /* PASSWORD SCREEN */
+  #lockScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff6b9d, #ff8cab);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 100;
+    transition: opacity 0.8s ease;
+  }
+
+  #lockScreen.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #lockScreen h2 {
+    font-size: 2.1rem;
+    margin-bottom: 1.5rem;
+    animation: gentlePulse 3s infinite ease-in-out;
+  }
+
+  #lockScreen input {
+    padding: 14px 18px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    width: 220px;
+    max-width: 80%;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+
+  #lockScreen button {
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #ff4d88;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  #lockScreen button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+
+  /* MAIN CONTENT */
+  #mainContent {
+    display: none;
+    opacity: 0;
+    transition: opacity 1.2s ease 0.4s;
+  }
+
+  #mainContent.visible {
+    opacity: 1;
+  }
+
+  header {
+    background: #ff4d88;
+    color: white;
+    padding: 2.5rem 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    position: relative;
+  }
+
+  .music-icon {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    width: 40px;
+    opacity: 0.7;
+  }
+
+  h1, h2 {
+    margin: 0.4em 0;
+  }
+
+  section {
+    padding: 3.5rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.9s ease-out;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .story-text, .letter-text {
+    line-height: 1.8;
+    font-size: 1.15rem;
+    max-width: 800px;
+    margin: 2rem auto;
+    text-align: left;
+  }
+
+  .letter-text {
+    font-family: Georgia, serif;
+    color: #4a2c3f;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15);
+    border: 1px solid #ffe4e1;
+  }
+
+  .letter-signature {
+    text-align: right;
+    font-style: italic;
+    margin-top: 2rem;
+    color: #ff4d88;
+  }
+
+  .letter-deco {
+    max-width: 400px;
+    margin: 1.5rem auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+
+  /* SLIDING GALLERY */
+  .gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 2rem 1rem;
+    gap: 1.2rem;
+    scrollbar-width: thin;
+  }
+
+  .gallery img {
+    width: 260px;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+    opacity: 0;
+    transform: scale(0.92) translateY(30px);
+  }
+
+  .gallery img.loaded {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .gallery img:hover {
+    transform: scale(1.08) translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  }
+
+  /* FULL SCREEN IMAGE */
+  #fullscreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  #fullscreen.active {
+    opacity: 1;
+  }
+
+  #fullscreen img {
+    max-width: 92%;
+    max-height: 92%;
+    border-radius: 12px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+    transform: scale(0.8);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  #fullscreen.active img {
+    transform: scale(1);
+  }
+
+  /* Animations */
+  @keyframes gentlePulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    40%      { transform: scale(1.12); }
+    60%      { transform: scale(1.08); }
+  }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+  <h2>Enter Passcode ❤️</h2>
+  <input type="password" id="password" placeholder="••••••">
+  <button onclick="checkPassword()">Enter</button>
+  <p id="error" style="margin-top:1rem; min-height:1.4rem;"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+  <header>
+    <h1>For My Pumpkin, Cupcake, Big headed girl❤️😍</h1>
+    <img src="https://thumbs.dreamstime.com/b/vibrant-heart-musical-notes-love-music-background-colorful-heart-enveloped-musical-notes-symbolizing-love-harmony-331279952.jpg" alt="Music heart" class="music-icon">
+  </header>
+
+  <section>
+    <h2>How We Met</h2>
+    <p class="story-text">
+      Since the first day I saw you when you came for the deliverance service, I remember thinking, “Who is this girl that already knows our praise songs?” Little did I know you were also from the WB branch.<br><br>
+      That Sunday you left early, and I remember asking your brother Ruben, “Etche jong, hu zet, hamro sa?” (who is that little girly?). He warned me to stay away from you, but you know me… I didn’t listen as usual.<br><br>
+      The first real conversation we had was during the conference when you asked for pictures. I remember that conference well — I wasn’t really myself and I didn’t feel like talking much or holding conversations.<br><br>
+      But somewhere along the way I started noticing you more. The thing Ruben told me about you reporting guys was always in the back of my mind though, so I kept my distance for a while. You know me, I’m not a desperate guy lol.<br><br>
+      Fast forward again into the year, from sharing reels, reacting on your status and here we are. I’m grateful that we get to share these little moments together, and hopefully many more to come.
+    </p>
+  </section>
+
+  <section>
+    <h2>Our Memories 📸</h2>
+    <div class="gallery">
+      <!-- 49 photos with lazy loading -->
+      <img src="photo1.jpg" alt="Memory 1" loading="lazy" onclick="openImage(this)">
+      <img src="photo2.jpg" alt="Memory 2" loading="lazy" onclick="openImage(this)">
+      <img src="photo3.jpg" alt="Memory 3" loading="lazy" onclick="openImage(this)">
+      <img src="photo4.jpg" alt="Memory 4" loading="lazy" onclick="openImage(this)">
+      <img src="photo5.jpg" alt="Memory 5" loading="lazy" onclick="openImage(this)">
+      <img src="photo6.jpg" alt="Memory 6" loading="lazy" onclick="openImage(this)">
+      <img src="photo7.jpg" alt="Memory 7" loading="lazy" onclick="openImage(this)">
+      <img src="photo8.jpg" alt="Memory 8" loading="lazy" onclick="openImage(this)">
+      <img src="photo9.jpg" alt="Memory 9" loading="lazy" onclick="openImage(this)">
+      <img src="photo10.jpg" alt="Memory 10" loading="lazy" onclick="openImage(this)">
+      <img src="photo11.jpg" alt="Memory 11" loading="lazy" onclick="openImage(this)">
+      <img src="photo12.jpg" alt="Memory 12" loading="lazy" onclick="openImage(this)">
+      <img src="photo13.jpg" alt="Memory 13" loading="lazy" onclick="openImage(this)">
+      <img src="photo14.jpg" alt="Memory 14" loading="lazy" onclick="openImage(this)">
+      <img src="photo15.jpg" alt="Memory 15" loading="lazy" onclick="openImage(this)">
+      <img src="photo16.jpg" alt="Memory 16" loading="lazy" onclick="openImage(this)">
+      <img src="photo17.jpg" alt="Memory 17" loading="lazy" onclick="openImage(this)">
+      <img src="photo18.jpg" alt="Memory 18" loading="lazy" onclick="openImage(this)">
+      <img src="photo19.jpg" alt="Memory 19" loading="lazy" onclick="openImage(this)">
+      <img src="photo20.jpg" alt="Memory 20" loading="lazy" onclick="openImage(this)">
+      <img src="photo21.jpg" alt="Memory 21" loading="lazy" onclick="openImage(this)">
+      <img src="photo22.jpg" alt="Memory 22" loading="lazy" onclick="openImage(this)">
+      <img src="photo23.jpg" alt="Memory 23" loading="lazy" onclick="openImage(this)">
+      <img src="photo24.jpg" alt="Memory 24" loading="lazy" onclick="openImage(this)">
+      <img src="photo25.jpg" alt="Memory 25" loading="lazy" onclick="openImage(this)">
+      <img src="photo26.jpg" alt="Memory 26" loading="lazy" onclick="openImage(this)">
+      <img src="photo27.jpg" alt="Memory 27" loading="lazy" onclick="openImage(this)">
+      <img src="photo28.jpg" alt="Memory 28" loading="lazy" onclick="openImage(this)">
+      <img src="photo29.jpg" alt="Memory 29" loading="lazy" onclick="openImage(this)">
+      <img src="photo30.jpg" alt="Memory 30" loading="lazy" onclick="openImage(this)">
+      <img src="photo31.jpg" alt="Memory 31" loading="lazy" onclick="openImage(this)">
+      <img src="photo32.jpg" alt="Memory 32" loading="lazy" onclick="openImage(this)">
+      <img src="photo33.jpg" alt="Memory 33" loading="lazy" onclick="openImage(this)">
+      <img src="photo34.jpg" alt="Memory 34" loading="lazy" onclick="openImage(this)">
+      <img src="photo35.jpg" alt="Memory 35" loading="lazy" onclick="openImage(this)">
+      <img src="photo36.jpg" alt="Memory 36" loading="lazy" onclick="openImage(this)">
+      <img src="photo37.jpg" alt="Memory 37" loading="lazy" onclick="openImage(this)">
+      <img src="photo38.jpg" alt="Memory 38" loading="lazy" onclick="openImage(this)">
+      <img src="photo39.jpg" alt="Memory 39" loading="lazy" onclick="openImage(this)">
+      <img src="photo40.jpg" alt="Memory 40" loading="lazy" onclick="openImage(this)">
+      <img src="photo41.jpg" alt="Memory 41" loading="lazy" onclick="openImage(this)">
+      <img src="photo42.jpg" alt="Memory 42" loading="lazy" onclick="openImage(this)">
+      <img src="photo43.jpg" alt="Memory 43" loading="lazy" onclick="openImage(this)">
+      <img src="photo44.jpg" alt="Memory 44" loading="lazy" onclick="openImage(this)">
+      <img src="photo45.jpg" alt="Memory 45" loading="lazy" onclick="openImage(this)">
+      <img src="photo46.jpg" alt="Memory 46" loading="lazy" onclick="openImage(this)">
+      <img src="photo47.jpg" alt="Memory 47" loading="lazy" onclick="openImage(this)">
+      <img src="photo48.jpg" alt="Memory 48" loading="lazy" onclick="openImage(this)">
+      <img src="photo49.jpg" alt="Memory 49" loading="lazy" onclick="openImage(this)">
+    </div>
+  </section>
+
+  <section>
+    <h2>A Letter For You ❤️</h2>
+    <img src="https://thumbs.dreamstime.com/b/kraft-envelope-white-valentine-s-day-love-letter-adorned-red-heart-seal-surrounded-shaped-confetti-shades-pink-358470303.jpg" alt="Romantic love letter envelope with hearts" class="letter-deco">
+    
+    <p class="letter-text">
+      My love,<br><br>
+      You are the most beautiful part of my life, and I wouldn’t wish it any other way. Every moment with you is special, and I’m truly grateful for you.<br><br>
+      Thank you for the memories we’ve already made and the ones we will still create together.<br><br>
+      <span class="letter-signature">Love always,<br>Your Sweet Shark 🦈❤️</span>
+    </p>
+  </section>
+</div>
+
+<!-- FULLSCREEN VIEW -->
+<div id="fullscreen" onclick="closeImage()">
+  <img id="fullimg" alt="Full size memory">
+</div>
+
+<script>
+// Password check + show content
+function checkPassword() {
+  const pass = document.getElementById("password").value.trim();
+  const lock = document.getElementById("lockScreen");
+  const main = document.getElementById("mainContent");
+  if (pass === "pumpkin") {
+    lock.classList.add("hidden");
+    setTimeout(() => {
+      lock.style.display = "none";
+      main.style.display = "block";
+      setTimeout(() => main.classList.add("visible"), 100);
+      startAnimations();
+    }, 500);
+  } else {
+    const err = document.getElementById("error");
+    err.innerText = "Wrong password 💔  Try again?";
+    err.style.animation = "none";
+    void err.offsetWidth;
+    err.style.animation = "heartbeat 0.6s";
+  }
+}
+
+// Fullscreen image
+function openImage(img) {
+  const fs = document.getElementById("fullscreen");
+  const fullImg = document.getElementById("fullimg");
+  fullImg.src = img.src;
+  fs.style.display = "flex";
+  setTimeout(() => fs.classList.add("active"), 20);
+}
+function closeImage() {
+  const fs = document.getElementById("fullscreen");
+  fs.classList.remove("active");
+  setTimeout(() => fs.style.display = "none", 450);
+}
+
+// Lazy load + animation
+function startAnimations() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) entry.target.classList.add("visible");
+    });
+  }, {threshold: 0.15});
+
+  document.querySelectorAll("section").forEach(sec => observer.observe(sec));
+
+  document.querySelectorAll(".gallery img").forEach((img, i) => {
+    setTimeout(() => img.classList.add("loaded"), 100 + i*80);
+  });
+}
+</script>
+
+</body>
+</html>
